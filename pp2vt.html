@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Previous Year Papers - VELTEX</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #111;
+            color: white;
+            padding: 30px;
+        }
+
+        .container {
+            width: 400px;
+            margin: auto;
+            background: #222;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid yellow;
+        }
+
+        select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+        }
+
+        .pdf-list a {
+            display: block;
+            margin: 10px 0;
+            font-size: 18px;
+            color: yellow;
+            text-decoration: none;
+            border: 1px solid yellow;
+            padding: 8px;
+            border-radius: 5px;
+        }
+
+        .pdf-list a:hover {
+            background: yellow;
+            color: black;
+        }
+
+        .back-btn {
+            display: block;
+            margin-top: 20px;
+            color: yellow;
+            text-align: center;
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Previous Year Papers</h2>
+
+        <!-- Department -->
+        <label>Select Department:</label>
+        <select id="deptSelect">
+            <option value="">-- Select Department --</option>
+            <option value="CSE">CSE</option>
+            <option value="ECE">ECE</option>
+            <option value="EEE">EEE</option>
+            <option value="MECH">MECH</option>
+            <option value="CIVIL">CIVIL</option>
+        </select>
+
+        <!-- Semester -->
+        <label>Select Semester:</label>
+        <select id="semSelect">
+            <option value="">-- Select Semester --</option>
+            <option value="sem1">Sem 1</option>
+            <option value="sem2">Sem 2</option>
+            <option value="sem3">Sem 3</option>
+            <option value="sem4">Sem 4</option>
+            <option value="sem5">Sem 5</option>
+            <option value="sem6">Sem 6</option>
+            <option value="sem7">Sem 7</option>
+            <option value="sem8">Sem 8</option>
+        </select>
+
+        <br><br>
+
+        <!-- PDF List -->
+        <div id="pdfContainer" class="pdf-list"></div>
+
+        <a class="back-btn" href="indexvt.html">← Back to Home</a>
+    </div>
+
+    <script>
+        const deptSelect = document.getElementById("deptSelect");
+        const semSelect = document.getElementById("semSelect");
+        const pdfContainer = document.getElementById("pdfContainer");
+
+        semSelect.addEventListener("change", loadPDFs);
+        deptSelect.addEventListener("change", loadPDFs);
+
+        function loadPDFs() {
+            const dept = deptSelect.value;
+            const sem = semSelect.value;
+
+            if (!dept || !sem) {
+                pdfContainer.innerHTML = "";
+                return;
+            }
+
+            const folderPath = `pdfs/${dept}/${sem}/`;
+
+            let listHTML = "";
+            let fileNumber = 1;
+
+            function checkNextFile() {
+                const filePath = `${folderPath}${fileNumber}.pdf`;
+
+                fetch(filePath)
+                    .then(res => {
+                        if (res.ok) {
+                            listHTML += `<a href="${filePath}" target="_blank">PDF ${fileNumber}</a>`;
+                            fileNumber++;
+                            checkNextFile();
+                        } else {
+                            pdfContainer.innerHTML = listHTML || "<p>No PDFs uploaded.</p>";
+                        }
+                    })
+                    .catch(() => {
+                        pdfContainer.innerHTML = listHTML || "<p>No PDFs uploaded.</p>";
+                    });
+            }
+
+            checkNextFile();
+        }
+    </script>
+
+</body>
+</html>

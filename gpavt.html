@@ -1,0 +1,132 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>GPA Calculator - VELTEX</title>
+    <link rel="stylesheet" href="stylevt.css">
+</head>
+<body>
+    <div class="overlay">
+        <h1 class="main-logo">GPA Calculator</h1>
+        <div class="gpa-form">
+            <label>Number of Subjects:</label>
+            <br>
+            <input type="number" id="numSubjects" placeholder="Enter Number of Subjects">
+            <button onclick="generateGPATable()">Generate Subjects</button>
+            <div id="gpaContainer"></div>
+            <br>
+            <button onclick="calculateGPA()">Calculate GPA</button>
+            <p id="gpaResult"></p>
+        </div>
+        <footer>
+            <a href="indexvt.html" class="box">Back to Home</a>
+        </footer>
+    </div>
+    <script src="scriptvt.js"></script>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>GPA Calculator - VELTEX</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #111;
+            color: white;
+            padding: 30px;
+        }
+
+        .container {
+            width: 420px;
+            margin: auto;
+            background: #222;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid yellow;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+            border-radius: 5px;
+            border: none;
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 15px;
+            padding: 10px;
+            background: yellow;
+            color: black;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #ffcc00;
+        }
+
+        #gpaContainer {
+            margin-top: 15px;
+        }
+
+        #gpaResult {
+            margin-top: 15px;
+            font-size: 18px;
+            text-align: center;
+            color: yellow;
+        }
+
+        .back-btn {
+            display: block;
+            margin-top: 20px;
+            text-align: center;
+            color: yellow;
+            font-size: 18px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>GPA Calculator</h2>
+
+        <label>Number of Subjects:</label>
+        <input type="number" id="numSubjects" placeholder="Enter Number of Subjects">
+
+        <button onclick="generateGPATable()">Generate Subjects</button>
+
+        <div id="gpaContainer"></div>
+
+        <button onclick="calculateGPA()">Calculate GPA</button>
+
+        <p id="gpaResult"></p>
+
+        <a href="indexvt.html" class="back-btn">← Back to Home</a>
+    </div>
+
+    <script src="scriptvt.js"></script>
+
+</body>
+</html>
